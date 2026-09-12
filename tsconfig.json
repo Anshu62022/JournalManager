@@ -1,0 +1,8 @@
+{
+  "compilerOptions": {
+    "target": "ES2022", "module": "commonjs", "moduleResolution": "node",
+    "esModuleInterop": true, "strict": true, "resolveJsonModule": true,
+    "types": ["node", "@cucumber/cucumber"]
+  },
+  "include": ["config/**/*.ts", "features/**/*.ts", "pages/**/*.ts", "utils/**/*.ts"]
+}

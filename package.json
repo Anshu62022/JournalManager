@@ -1,0 +1,39 @@
+{
+  "name": "journal-manager-pre-prod-env",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Playwright and Cucumber automation framework for Journal Manager pre-production",
+  "scripts": {
+    "test": "cucumber-js",
+    "test:smoke": "cucumber-js --tags @smoke",
+    "test:login": "cucumber-js --tags @login",
+    "test:submission": "cucumber-js --tags @submission",
+    "test:headed": "node scripts/run-headed-with-reports.js",
+    "test:headed:raw": "cross-env HEADLESS=false cucumber-js",
+    "test:dry-run": "cucumber-js --dry-run",
+    "typecheck": "tsc --noEmit",
+    "report:pdf": "node scripts/generate-pdf-report.js",
+    "report:dashboard": "node scripts/generate-dashboard-report.js",
+    "report:allure": "allure generate reports/allure-results --clean -o reports/allure-report",
+    "report:allure:open": "allure open reports/allure-report"
+  },
+  "keywords": [
+    "playwright",
+    "cucumber",
+    "bdd",
+    "automation"
+  ],
+  "license": "ISC",
+  "devDependencies": {
+    "@cucumber/cucumber": "^12.2.0",
+    "@playwright/test": "^1.62.1",
+    "@types/node": "^26.4.0",
+    "allure-commandline": "^2.43.0",
+    "allure-cucumberjs": "^3.12.0",
+    "cross-env": "^10.0.0",
+    "dotenv": "^17.4.2",
+    "multiple-cucumber-html-reporter": "^3.9.3",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.2"
+  }
+}

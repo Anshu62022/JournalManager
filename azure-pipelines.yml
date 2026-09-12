@@ -1,0 +1,77 @@
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  - group: JournalManager-PreProd
+
+steps:
+  - task: NodeTool@0
+    displayName: Use Node.js 22
+    inputs:
+      versionSpec: 22.x
+
+  - script: npm ci
+    displayName: Install project dependencies
+
+  - script: npx playwright install --with-deps chromium
+    displayName: Install Playwright Chromium
+
+  - script: npm test
+    displayName: Run Journal Manager Cucumber scenarios
+    continueOnError: true
+    env:
+      BASE_URL: $(BASE_URL)
+      USER_EMAIL: $(USER_EMAIL)
+      USER_PASSWORD: $(USER_PASSWORD)
+      JOURNAL_NAME: $(JOURNAL_NAME)
+      ARTICLE_TYPE: $(ARTICLE_TYPE)
+      ARTICLE_LANGUAGE: $(ARTICLE_LANGUAGE)
+      MANUSCRIPT_FILE_NAME: $(MANUSCRIPT_FILE_NAME)
+      TITLE_PAGE_FILE_NAME: $(TITLE_PAGE_FILE_NAME)
+      EXTRACTED_TITLE: $(EXTRACTED_TITLE)
+      VALID_BOUNDARY_TITLE: $(VALID_BOUNDARY_TITLE)
+      INVALID_BOUNDARY_TITLE: $(INVALID_BOUNDARY_TITLE)
+      TITLE_LENGTH_ERROR: $(TITLE_LENGTH_ERROR)
+      TITLE_REQUIRED_ERROR: $(TITLE_REQUIRED_ERROR)
+      SUBTITLE: $(SUBTITLE)
+      VALID_BOUNDARY_SUBTITLE: $(VALID_BOUNDARY_SUBTITLE)
+      INVALID_BOUNDARY_SUBTITLE: $(INVALID_BOUNDARY_SUBTITLE)
+      FINAL_SUBTITLE: $(FINAL_SUBTITLE)
+      SUBTITLE_LENGTH_ERROR: $(SUBTITLE_LENGTH_ERROR)
+      HEADLESS: 'true'
+      BROWSER: chromium
+
+  - script: npm run report:dashboard
+    displayName: Generate readable Cucumber dashboard
+    condition: succeededOrFailed()
+    env:
+      BROWSER: chromium
+      BUILD_BUILDNUMBER: $(Build.BuildNumber)
+
+  - task: PublishTestResults@2
+    displayName: Publish Cucumber results to Azure Tests
+    condition: succeededOrFailed()
+    inputs:
+      testResultsFormat: JUnit
+      testResultsFiles: reports/cucumber-report.xml
+      searchFolder: $(System.DefaultWorkingDirectory)
+      mergeTestResults: true
+      failTaskOnFailedTests: true
+      failTaskOnFailureToPublishResults: true
+      failTaskOnMissingResultsFile: true
+      testRunTitle: Journal Manager Pre-prod - $(Build.BuildNumber)
+      publishRunAttachments: true
+
+  - task: PublishPipelineArtifact@1
+    displayName: Publish Cucumber HTML report and evidence
+    condition: always()
+    inputs:
+      targetPath: reports
+      artifact: journal-manager-test-report
+      publishLocation: pipeline
