@@ -313,3 +313,255 @@ Feature: Journal Manager pre-production
     And the Author Affiliation field and Add Affiliation link are displayed
     And the Author CRediT Contributions field and Add Contributions link are displayed
     And the Close and Save Changes buttons are displayed in the Add Author popup
+
+  @author-required-validation @session @workflow-session
+  Scenario: 24 - Validate required fields in Add Author Information
+    Given I continue with the workflow session from Scenario 23
+    And the required Author textboxes are empty
+    When I click Save Changes in the Add Author popup
+    Then the First name is required error is displayed below the First Name textbox
+    And the Last name is required error is displayed below the Last Name textbox
+    And the Email is required error is displayed below the Email textbox
+    And the Affiliation is required error is displayed below the Add Affiliation link
+
+  @author-email-validation @session @workflow-session
+  Scenario: 25 - Validate duplicate and formatted Author email addresses
+    Given I continue with the workflow session from Scenario 24
+    When I enter "Hermione" in the Author "firstName" textbox
+    And I enter "Granger" in the Author "lastName" textbox
+    And I enter "anshu.k@morressier.com" in the Author "email" textbox
+    And I click Save Changes in the Add Author popup
+    Then the Author email error "This email is already used by another author" is displayed below the textbox
+    When I enter "anshu@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "anshu.kumar@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "anshu123@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "123456@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "anshu_kumar@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "anshu-kumar@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "anshu+test@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "anshu.kumar+qa@gmail.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "user@test-domain.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "user@mail.example.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "user@test.mail.example.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "user@example.in" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "user@example.technology" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "ANSHU@GMAIL.COM" in the Author "email" textbox
+    Then no Author email validation error is displayed
+    When I enter "anshugmail.com" in the Author "email" textbox
+    Then the Author email error "Please enter a valid email address" is displayed below the textbox
+    When I enter "@gmail.com" in the Author "email" textbox
+    Then the Author email error "Please enter a valid email address" is displayed below the textbox
+    When I enter "anshu@" in the Author "email" textbox
+    Then the Author email error "Please enter a valid email address" is displayed below the textbox
+    When I enter "anshu@@gmail.com" in the Author "email" textbox
+    Then the Author email error "Please enter a valid email address" is displayed below the textbox
+    When I enter "anshu kumar@gmail.com" in the Author "email" textbox
+    Then the Author email error "Please enter a valid email address" is displayed below the textbox
+    When I enter "anshu@ gmail.com" in the Author "email" textbox
+    Then the Author email error "Please enter a valid email address" is displayed below the textbox
+    When I enter "<anshu@gmail.com>" in the Author "email" textbox
+    Then the Author email error "Please enter a valid email address" is displayed below the textbox
+    When I enter "user@test.mail.example.com" in the Author "email" textbox
+    Then no Author email validation error is displayed
+
+  @author-orcid-validation @session @workflow-session
+  Scenario: 26 - Validate Author ORCID and clear it before saving
+    Given I continue with the workflow session from Scenario 25
+    When I enter "0000-0002-1825-009" in the Author "orcid" textbox
+    Then the invalid Author ORCID error is displayed below the textbox
+    When I enter "0000-0002-1825-00971" in the Author "orcid" textbox
+    Then the invalid Author ORCID error is displayed below the textbox
+    When I enter "0000-000X-1694-2332" in the Author "orcid" textbox
+    Then the invalid Author ORCID error is displayed below the textbox
+    When I enter "0000-0001-5109-3700" in the Author "orcid" textbox
+    Then the Author ORCID verification success is displayed below the textbox
+    When I enter "" in the Author "orcid" textbox
+
+  @author-affiliation @session @workflow-session
+  Scenario: 27 - Validate Add Affiliation controls and select a Ringgold organization
+    Given I continue with the workflow session from Scenario 26
+    When I click Add Affiliation in the Add Author popup
+    Then the Add Affiliation popup and guidance are displayed
+    And the affiliation search textbox and minimum-length error are displayed
+    And the affiliation Cancel and X controls are displayed and Add Affiliation is disabled
+    When I search affiliations for "set"
+    And I select the Ringgold organization "102nd Intelligence Wing Massachusetts Air National Guard"
+    Then the Add Affiliation confirmation button is enabled
+    When I confirm the selected Author affiliation
+    Then the selected affiliation is displayed in the Add Author popup
+
+  @author-save @session @workflow-session
+  Scenario: 28 - Select contributions and save Hermione Granger as a co-author
+    Given I continue with the workflow session from Scenario 27
+    When I click Add Contributions in the Add Author popup
+    And I select the Author contribution "Data curation"
+    And I select the Author contribution "Investigation"
+    And I unselect the Author contribution "Investigation"
+    And I apply the Author contributions
+    And I click Save Changes in the Add Author popup
+    Then Hermione Granger is added with the expected email affiliation and contributions
+
+  @author-duplicate-email @session @workflow-session
+  Scenario: 29 - Detect case-insensitive duplicate Author emails and block progression
+    Given I continue with the workflow session from Scenario 28
+    When I click the Add New Author button
+    And I enter "Hermione" in the Author "firstName" textbox
+    And I enter "Granger" in the Author "lastName" textbox
+    And I enter "user@test.mail.example.coM" in the Author "email" textbox
+    And I click Add Affiliation in the Add Author popup
+    And I search affiliations for "set"
+    And I select the Ringgold organization "102nd Intelligence Wing Massachusetts Air National Guard"
+    And I confirm the selected Author affiliation
+    And I click Save Changes in the Add Author popup
+    Then the third Author row contains Hermione Granger with the case-variant email
+    And the Duplicate emails found banner is displayed
+    When I click Save Changes on the Edit Author Information page
+    Then the Missing Author Information banner reports 2 duplicated-email authors
+    When I click the Next button
+    Then I remain on Author Information with duplicate emails blocking progression
+
+  @author-duplicate-delete @session @workflow-session
+  Scenario: 30 - Click the third Author trash icon
+    Given I continue with the workflow session from Scenario 29
+    When I click the Edit Authors button
+    Then the Edit Author Information page is displayed
+    When I click the third Author trash icon
+
+  @author-manual-affiliation @session @workflow-session
+  Scenario: 31 - Add John Snow with a manual affiliation as Author 3
+    Given I continue with the workflow session from Scenario 30
+    When I click the Add New Author button
+    And I enter "John" in the Author "firstName" textbox
+    And I enter "Snow" in the Author "lastName" textbox
+    And I enter "kumar999anshu@gmail.com" in the Author "email" textbox
+    And I click Add Affiliation in the Add Author popup
+    Then the Add Affiliation popup and guidance are displayed
+    When I search affiliations for "Testing"
+    And I click Add Affiliation Manually after the search results load
+    Then the manual affiliation fields placeholders and controls are displayed
+    And the manual affiliation Organization Name and City textboxes are empty
+    When I click Add Affiliation with the required manual fields empty
+    Then the manual affiliation "Organization Name" error "Please enter an organization name." is displayed below the textbox
+    And the manual affiliation "City" error "Please enter a city." is displayed below the textbox
+    When I enter "Morressier" in the manual affiliation "Organization Name" textbox
+    And I enter "Berlin" in the manual affiliation "City" textbox
+    And I open the affiliation country dropdown
+    Then the affiliation country list is displayed
+    When I search the affiliation countries for "Germany"
+    And I select the affiliation country "Germany"
+    Then the affiliation country "Germany" is selected
+    When I enter "814133" in the manual affiliation "Postal Code" textbox
+    And I confirm the selected Author affiliation
+    Then the Morressier manual affiliation is displayed in the Add Author popup
+    When I click Save Changes in the Add Author popup
+    Then John Snow is added as Author 3 with the manual affiliation
+
+  @author-edit-name @session @workflow-session
+  Scenario: 32 - Edit Author 3 to Harry James Potter and save changes
+    Given I continue with the workflow session from Scenario 31
+    When I click the third Author edit icon
+    Then the Edit Author Information popup displays John Snow's saved details
+    When I replace the edited Author "firstName" with "Harry"
+    And I replace the edited Author "middleName" with "James"
+    And I replace the edited Author "lastName" with "Potter"
+    And I click Save Changes in the Edit Author popup
+    Then Harry James Potter is displayed as Author 3 with the existing details
+    When I click Save Changes on the Edit Author Information page
+    Then the Changes saved toast is displayed
+
+  @corresponding-author @session @workflow-session
+  Scenario: 33 - Change the Corresponding Author and open Submission Preferences
+    Given I continue with the workflow session from Scenario 32
+    Then the Submission Management heading and description are displayed
+    And both management roles display Anshu kumar with the expected details and Edit states
+    When I click Edit for the Corresponding Author
+    Then the Edit Corresponding Author confirmation contents are displayed
+    When I click "Close" in the Corresponding Author confirmation
+    Then the Corresponding Author confirmation is closed
+    When I click Edit for the Corresponding Author
+    Then the Edit Corresponding Author confirmation contents are displayed
+    When I click "Cancel" in the Corresponding Author confirmation
+    Then the Corresponding Author confirmation is closed
+    When I click Edit for the Corresponding Author
+    Then the Edit Corresponding Author confirmation contents are displayed
+    When I click "Edit" in the Corresponding Author confirmation
+    And I select Harry Potter as the Corresponding Author
+    And I save the Corresponding Author selection
+    Then Harry James Potter is displayed as the Corresponding Author
+    When I click the Edit Authors button
+    And I click the third Author edit icon for Harry James Potter
+    Then the Corresponding Author popup displays locked author details
+    When I close the Edit Author popup using its Close button
+    Then the Edit Author popup is closed
+    When I close the Edit Author Information page
+    And I click the Next button
+    Then Step 3 Submission Preferences and its guidance are displayed
+
+  @recommended-reviewers @session @workflow-session
+  Scenario: 34 - Validate recommended reviewer question and options
+    Given I continue with the workflow session from Scenario 33
+    Then the recommended reviewers question is displayed
+    And the recommended reviewers guidance is displayed
+    And the recommended reviewers Yes and No options are displayed
+
+  @recommended-reviewers-validation @session @workflow-session
+  Scenario: 35 - Validate reviewer choice and required recommended reviewer fields
+    Given I continue with the workflow session from Scenario 34
+    And neither recommended reviewer option is selected
+    When I click the Next button
+    Then the recommended reviewer choice required error is displayed
+    When I select the recommended reviewers "No" option
+    Then No is selected without additional reviewer fields or section errors
+    When I select the recommended reviewers "Yes" option
+    Then Yes is selected and the Recommended Reviewers form is displayed
+    And the recommended reviewer fields labels placeholders and guidance are displayed
+    And the Delete Reviewer and Add another Reviewer controls are displayed
+    When I click the Next button
+    Then the recommended reviewer "firstName" error "First name is required" is displayed below its textbox
+    And the recommended reviewer "lastName" error "Last name is required" is displayed below its textbox
+    And the recommended reviewer "email" error "Professional Email is required" is displayed below its textbox
+    And the recommended reviewer "affiliation" error "Affiliation is required" is displayed below its textbox
+    And the recommended reviewer "reason" error "Please enter your reason" is displayed below its textbox
+
+  @recommended-reviewers-limit @session @workflow-session
+  Scenario: 36 - Validate the five-reviewer limit and delete added reviewers
+    Given I continue with the workflow session from Scenario 35
+    Then 1 recommended reviewer sections are displayed
+    When I click Add another Reviewer
+    Then 2 recommended reviewer sections are displayed
+    And recommended reviewer 2 displays all fields and its Delete Reviewer control
+    When I click Add another Reviewer
+    Then 3 recommended reviewer sections are displayed
+    And recommended reviewer 3 displays all fields and its Delete Reviewer control
+    When I click Add another Reviewer
+    Then 4 recommended reviewer sections are displayed
+    And recommended reviewer 4 displays all fields and its Delete Reviewer control
+    When I click Add another Reviewer
+    Then 5 recommended reviewer sections are displayed
+    And recommended reviewer 5 displays all fields and its Delete Reviewer control
+    And Add another Reviewer is disabled
+    When I delete recommended reviewer 5
+    Then recommended reviewer 5 is removed and the preceding sections remain
+    And Add another Reviewer is enabled
+    When I delete recommended reviewer 4
+    Then recommended reviewer 4 is removed and the preceding sections remain
+    And Add another Reviewer is enabled
+    When I delete recommended reviewer 3
+    Then recommended reviewer 3 is removed and the preceding sections remain
+    And Add another Reviewer is enabled
+    When I delete recommended reviewer 2
+    Then recommended reviewer 2 is removed and the preceding sections remain
+    And Add another Reviewer is enabled

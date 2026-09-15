@@ -3,6 +3,277 @@ import { envConfig } from '../../config/envConfig';
 import { JournalManagerWorld } from '../support/world';
 import { testData } from '../../utils/testData';
 
+Given('I continue with the workflow session from Scenario 35', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRecommendedReviewerForm();
+});
+When('I click Add another Reviewer', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.addAnotherRecommendedReviewer();
+});
+Then('{int} recommended reviewer sections are displayed', async function (this: JournalManagerWorld, count: number) {
+  await this.submissionInformationPage.verifyRecommendedReviewerCount(count);
+});
+Then('recommended reviewer {int} displays all fields and its Delete Reviewer control', async function (this: JournalManagerWorld, number: number) {
+  await this.submissionInformationPage.verifyRecommendedReviewerSection(number);
+});
+Then('Add another Reviewer is disabled', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAddReviewerAvailability(false);
+});
+Then('Add another Reviewer is enabled', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAddReviewerAvailability(true);
+});
+When('I delete recommended reviewer {int}', async function (this: JournalManagerWorld, number: number) {
+  await this.submissionInformationPage.deleteRecommendedReviewer(number);
+});
+Then('recommended reviewer {int} is removed and the preceding sections remain', async function (this: JournalManagerWorld, number: number) {
+  await this.submissionInformationPage.verifyLastRecommendedReviewerRemoved(number);
+});
+
+Given('I continue with the workflow session from Scenario 34', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifySubmissionPreferences();
+});
+Given('neither recommended reviewer option is selected', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyReviewerChoiceUnselected();
+});
+Then('the recommended reviewer choice required error is displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyReviewerChoiceError();
+});
+Then('No is selected without additional reviewer fields or section errors', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyNoRecommendedReviewerFields();
+});
+Then('Yes is selected and the Recommended Reviewers form is displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRecommendedReviewerForm();
+});
+Then('the recommended reviewer fields labels placeholders and guidance are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRecommendedReviewerFields();
+});
+Then('the Delete Reviewer and Add another Reviewer controls are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRecommendedReviewerActions();
+});
+When('I select the recommended reviewers {string} option', async function (this: JournalManagerWorld, choice: string) {
+  await this.submissionInformationPage.selectRecommendedReviewerChoice(choice);
+});
+Then('the recommended reviewer {string} error {string} is displayed below its textbox', async function (this: JournalManagerWorld, field: string, message: string) {
+  await this.continueOnFailure(message, () => this.submissionInformationPage.verifyRecommendedReviewerError(field, message));
+});
+
+Given('I continue with the workflow session from Scenario 33', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.openSavedSubmissionPreferences(
+    envConfig.submissionStateFile, envConfig.defaultTimeout
+  );
+  await this.submissionInformationPage.verifySubmissionPreferences();
+});
+Then('the recommended reviewers question is displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRecommendedReviewersQuestion();
+});
+Then('the recommended reviewers guidance is displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRecommendedReviewersGuidance();
+});
+Then('the recommended reviewers Yes and No options are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRecommendedReviewersOptions();
+});
+
+Given('I continue with the workflow session from Scenario 32', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAuthorInformationHeading();
+});
+Then('the Submission Management heading and description are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifySubmissionManagement();
+});
+Then('both management roles display Anshu kumar with the expected details and Edit states', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyInitialManagementRoles();
+});
+When('I click Edit for the Corresponding Author', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.editCorrespondingAuthor();
+});
+Then('the Edit Corresponding Author confirmation contents are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyCorrespondingAuthorConfirmation();
+});
+Then('the Corresponding Author confirmation is closed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyCorrespondingAuthorConfirmationClosed();
+});
+When('I select Harry Potter as the Corresponding Author', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.selectHarryCorrespondingAuthor();
+});
+When('I save the Corresponding Author selection', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.saveCorrespondingAuthor();
+});
+Then('Harry James Potter is displayed as the Corresponding Author', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyHarryCorrespondingAuthor();
+});
+When('I click the third Author edit icon for Harry James Potter', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.editHarryThirdAuthor();
+});
+Then('the Corresponding Author popup displays locked author details', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyLockedCorrespondingAuthor();
+});
+When('I close the Edit Author popup using its Close button', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.closeEditAuthorPopup();
+});
+Then('the Edit Author popup is closed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyEditAuthorPopupClosed();
+});
+When('I close the Edit Author Information page', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.closeEditAuthorsPage();
+});
+Then('Step 3 Submission Preferences and its guidance are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifySubmissionPreferences();
+});
+When('I click {string} in the Corresponding Author confirmation', async function (this: JournalManagerWorld, action: string) {
+  await this.submissionInformationPage.clickCorrespondingAuthorConfirmation(action);
+});
+
+Given("I continue with the workflow session from Scenario 31", async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyJohnSnowAdded();
+});
+When("I click the third Author edit icon", async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.clickThirdAuthorEditIcon();
+});
+Then("the Edit Author Information popup displays John Snow's saved details", async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyEditAuthorPopupDetails();
+});
+When("I click Save Changes in the Edit Author popup", async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.saveEditedAuthorPopup();
+});
+Then("Harry James Potter is displayed as Author 3 with the existing details", async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyHarryJamesPotterUpdated();
+});
+Then("the Changes saved toast is displayed", async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAuthorChangesSavedToast();
+});
+When('I replace the edited Author {string} with {string}', async function (this: JournalManagerWorld, field: string, value: string) {
+  await this.submissionInformationPage.replaceEditedAuthorName(field, value);
+});
+
+Then('the manual affiliation Organization Name and City textboxes are empty', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyManualRequiredFieldsEmpty();
+});
+When('I click Add Affiliation with the required manual fields empty', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.submitEmptyManualAffiliation();
+});
+Then('the manual affiliation {string} error {string} is displayed below the textbox', async function (this: JournalManagerWorld, field: string, message: string) {
+  await this.submissionInformationPage.verifyManualAffiliationError(field, message);
+});
+
+Given('I continue with the workflow session from Scenario 30', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyReadyAfterThirdAuthorDeletion();
+});
+When('I click Add Affiliation Manually after the search results load', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.openManualAffiliation();
+});
+Then('the manual affiliation fields placeholders and controls are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyManualAffiliationControls();
+});
+When('I open the affiliation country dropdown', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.openAffiliationCountryDropdown();
+});
+Then('the affiliation country list is displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAffiliationCountryList();
+});
+Then('the Morressier manual affiliation is displayed in the Add Author popup', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyManualAffiliationAdded();
+});
+Then('John Snow is added as Author 3 with the manual affiliation', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyJohnSnowAdded();
+});
+When('I enter {string} in the manual affiliation {string} textbox', async function (this: JournalManagerWorld, value: string, field: string) {
+  await this.submissionInformationPage.enterManualAffiliationField(field, value);
+});
+When('I search the affiliation countries for {string}', async function (this: JournalManagerWorld, country: string) {
+  await this.submissionInformationPage.searchAffiliationCountries(country);
+});
+When('I select the affiliation country {string}', async function (this: JournalManagerWorld, country: string) {
+  await this.submissionInformationPage.selectAffiliationCountry(country);
+});
+Then('the affiliation country {string} is selected', async function (this: JournalManagerWorld, country: string) {
+  await this.submissionInformationPage.verifyAffiliationCountrySelected(country);
+});
+
+Given('I continue with the workflow session from Scenario 28', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyHermioneCoAuthor();
+});
+Then('the third Author row contains Hermione Granger with the case-variant email', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyThirdAuthorWithCaseVariantEmail();
+});
+Then('the Duplicate emails found banner is displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyDuplicateEmailsBanner();
+});
+When('I click Save Changes on the Edit Author Information page', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.saveEditAuthorInformation();
+});
+Then('the Missing Author Information banner reports 2 duplicated-email authors', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyMissingAuthorInformationBanner();
+});
+Then('I remain on Author Information with duplicate emails blocking progression', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyDuplicateEmailsBlockProgression();
+});
+Given('I continue with the workflow session from Scenario 29', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyDuplicateEmailsBlockProgression();
+});
+When('I click the third Author trash icon', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.clickThirdAuthorTrashIcon();
+});
+
+Given(/^I continue with the workflow session from Scenario (24|25|26|27)$/, async function (this: JournalManagerWorld, _scenario: string) {
+  await this.submissionInformationPage.verifyAddAuthorInformationPopup();
+});
+When('I enter {string} in the Author {string} textbox', async function (this: JournalManagerWorld, value: string, field: string) {
+  await this.submissionInformationPage.enterAuthorField(field, value);
+});
+Then('the Author email error {string} is displayed below the textbox', async function (this: JournalManagerWorld, message: string) {
+  await this.submissionInformationPage.verifyRequiredAuthorError('email', message);
+});
+Then('no Author email validation error is displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAuthorEmailAccepted();
+});
+Then('the invalid Author ORCID error is displayed below the textbox', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAuthorOrcidResult(false);
+});
+Then('the Author ORCID verification success is displayed below the textbox', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAuthorOrcidResult(true);
+});
+When('I click Add Affiliation in the Add Author popup', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.clickAddAuthorAffiliation();
+});
+Then('the Add Affiliation popup and guidance are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAffiliationDialog();
+});
+Then('the affiliation search textbox and minimum-length error are displayed', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAffiliationSearch();
+});
+Then('the affiliation Cancel and X controls are displayed and Add Affiliation is disabled', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAffiliationActions();
+});
+Then('the Add Affiliation confirmation button is enabled', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAffiliationConfirmationEnabled();
+});
+When('I confirm the selected Author affiliation', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.confirmAuthorAffiliation();
+});
+Then('the selected affiliation is displayed in the Add Author popup', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifySelectedAuthorAffiliation();
+});
+When('I click Add Contributions in the Add Author popup', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.clickAddAuthorContributions();
+});
+When('I apply the Author contributions', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.applyAuthorContributions();
+});
+Then('Hermione Granger is added with the expected email affiliation and contributions', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyHermioneCoAuthor();
+});
+
+When('I search affiliations for {string}', async function (this: JournalManagerWorld, query: string) {
+  await this.submissionInformationPage.searchAuthorAffiliation(query);
+});
+When('I select the Ringgold organization {string}', async function (this: JournalManagerWorld, name: string) {
+  await this.submissionInformationPage.selectAuthorAffiliation(name);
+});
+When('I select the Author contribution {string}', async function (this: JournalManagerWorld, name: string) {
+  await this.submissionInformationPage.setAuthorContribution(name, true);
+});
+When('I unselect the Author contribution {string}', async function (this: JournalManagerWorld, name: string) {
+  await this.submissionInformationPage.setAuthorContribution(name, false);
+});
+
 Given('I open the Journal Manager application', async function (this: JournalManagerWorld) { await this.loginPage.openApplication(); });
 Then('the Journal Manager header logo is displayed', async function (this: JournalManagerWorld) { await this.loginPage.verifyHeaderLogo(); });
 Then('the Journal Manager title and tagline are displayed', async function (this: JournalManagerWorld) { await this.loginPage.verifyTitleAndTagline(); });
@@ -770,4 +1041,30 @@ Then('the Author CRediT Contributions field and Add Contributions link are displ
 Then('the Close and Save Changes buttons are displayed in the Add Author popup', async function (this: JournalManagerWorld) {
   await this.continueOnFailure('Add Author popup action buttons missing', () =>
     this.submissionInformationPage.verifyAddAuthorPopupActionButtons());
+});
+
+Given('I continue with the workflow session from Scenario 23', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyAddAuthorInformationPopup();
+});
+Given('the required Author textboxes are empty', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.verifyRequiredAuthorTextboxesEmpty();
+});
+When('I click Save Changes in the Add Author popup', async function (this: JournalManagerWorld) {
+  await this.submissionInformationPage.clickSaveAuthorChanges();
+});
+Then('the First name is required error is displayed below the First Name textbox', async function (this: JournalManagerWorld) {
+  await this.continueOnFailure('First name required error missing or misplaced', () =>
+    this.submissionInformationPage.verifyRequiredAuthorError('firstName', 'First name is required'));
+});
+Then('the Last name is required error is displayed below the Last Name textbox', async function (this: JournalManagerWorld) {
+  await this.continueOnFailure('Last name required error missing or misplaced', () =>
+    this.submissionInformationPage.verifyRequiredAuthorError('lastName', 'Last name is required'));
+});
+Then('the Email is required error is displayed below the Email textbox', async function (this: JournalManagerWorld) {
+  await this.continueOnFailure('Email required error missing or misplaced', () =>
+    this.submissionInformationPage.verifyRequiredAuthorError('email', 'Email is required'));
+});
+Then('the Affiliation is required error is displayed below the Add Affiliation link', async function (this: JournalManagerWorld) {
+  await this.continueOnFailure('Affiliation required error missing or misplaced', () =>
+    this.submissionInformationPage.verifyRequiredAuthorError('affiliation', 'Affiliation is required'));
 });

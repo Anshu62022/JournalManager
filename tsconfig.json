@@ -1,6 +1,6 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "commonjs", "moduleResolution": "node",
+    "target": "ES2022", "module": "Node16", "moduleResolution": "Node16",
     "esModuleInterop": true, "strict": true, "resolveJsonModule": true,
     "types": ["node", "@cucumber/cucumber"]
   },
