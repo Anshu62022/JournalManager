@@ -33,10 +33,12 @@ test('launch browser and navigate to base URL and validate elements', async ({ p
   await expect.soft(footerLogo).toBeVisible();
 
   // Footer links
-  await expect.soft(footer.getByRole('link', { name: /Terms and Conditions/i }).first()).toBeVisible();
+  await expect
+    .soft(footer.getByRole('link', { name: /Terms and Conditions/i }).first())
+    .toBeVisible();
   await expect.soft(footer.getByRole('link', { name: /Privacy Policy/i }).first()).toBeVisible();
   await expect.soft(footer.getByRole('link', { name: /Contact Support/i }).first()).toBeVisible();
-  
+
   // Cookie Settings (since it lacks an href, getByRole('link') can fail, so using a tag locator)
   await expect.soft(footer.locator('a:has-text("Cookie Settings")').first()).toBeVisible();
 
@@ -45,7 +47,9 @@ test('launch browser and navigate to base URL and validate elements', async ({ p
   await signIn.click();
 
   // Enter username (reading from environment variable to avoid hardcoding)
-  const usernameInput = page.locator('input[name="email"], input[type="email"], input[name="username"]').first();
+  const usernameInput = page
+    .locator('input[name="email"], input[type="email"], input[name="username"]')
+    .first();
   await usernameInput.waitFor({ state: 'visible' });
   await usernameInput.fill(process.env.USER_EMAIL!);
 
@@ -54,7 +58,9 @@ test('launch browser and navigate to base URL and validate elements', async ({ p
   await passwordInput.fill(process.env.USER_PASSWORD!);
 
   // Click on the Sign In submit button within the form
-  const submitButton = page.locator('form button[type="submit"], button:has-text("Sign In")').last();
+  const submitButton = page
+    .locator('form button[type="submit"], button:has-text("Sign In")')
+    .last();
   await submitButton.click();
 
   // Validate that user lands on 'Home' tab by default after login

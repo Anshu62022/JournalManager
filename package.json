@@ -4,13 +4,13 @@
   "private": true,
   "description": "Playwright and Cucumber automation framework for Journal Manager pre-production",
   "scripts": {
-    "test": "cucumber-js",
-    "test:smoke": "cucumber-js --tags @smoke",
-    "test:login": "cucumber-js --tags @login",
-    "test:submission": "cucumber-js --tags @submission",
+    "test": "node scripts/run-tests-with-reports.js",
+    "test:smoke": "node scripts/run-tests-with-reports.js --tags @smoke",
+    "test:login": "node scripts/run-tests-with-reports.js --tags @login",
+    "test:submission": "node scripts/run-tests-with-reports.js --tags @submission",
     "test:headed": "node scripts/run-headed-with-reports.js",
-    "test:headed:raw": "cross-env HEADLESS=false cucumber-js",
-    "test:dry-run": "cucumber-js --dry-run",
+    "test:headed:raw": "node scripts/run-headed-with-reports.js",
+    "test:dry-run": "cucumber-js --profile dryRun",
     "typecheck": "tsc --noEmit",
     "report:pdf": "node scripts/generate-pdf-report.js",
     "report:dashboard": "node scripts/generate-dashboard-report.js",
@@ -33,6 +33,7 @@
     "cross-env": "^10.0.0",
     "dotenv": "^17.4.2",
     "multiple-cucumber-html-reporter": "^3.9.3",
+    "prettier": "3.10.1",
     "ts-node": "^10.9.2",
     "typescript": "^5.9.2"
   }

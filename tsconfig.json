@@ -1,7 +1,11 @@
 {
   "compilerOptions": {
-    "target": "ES2022", "module": "Node16", "moduleResolution": "Node16",
-    "esModuleInterop": true, "strict": true, "resolveJsonModule": true,
+    "target": "ES2022",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "esModuleInterop": true,
+    "strict": true,
+    "resolveJsonModule": true,
     "types": ["node", "@cucumber/cucumber"]
   },
   "include": ["config/**/*.ts", "features/**/*.ts", "pages/**/*.ts", "utils/**/*.ts"]

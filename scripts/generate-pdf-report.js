@@ -21,7 +21,7 @@ async function generatePdfReport() {
       format: 'A4',
       landscape: true,
       printBackground: true,
-      margin: { top: '12mm', right: '10mm', bottom: '12mm', left: '10mm' }
+      margin: { top: '12mm', right: '10mm', bottom: '12mm', left: '10mm' },
     });
   } finally {
     await browser.close();
@@ -30,7 +30,7 @@ async function generatePdfReport() {
   console.log(`PDF report created: ${pdfPath}`);
 }
 
-generatePdfReport().catch(error => {
+generatePdfReport().catch((error) => {
   console.error(error);
   process.exitCode = 1;
 });

@@ -10,7 +10,7 @@ module.exports = {
       'allure-cucumberjs/reporter',
       'html:reports/cucumber-report.html',
       'json:reports/json/cucumber-report.json',
-      'junit:reports/cucumber-report.xml'
+      'junit:reports/cucumber-report.xml',
     ],
     formatOptions: {
       snippetInterface: 'async-await',
@@ -21,10 +21,17 @@ module.exports = {
         os_version: os.version(),
         node_version: process.version,
         browser: process.env.BROWSER || 'chromium',
-        headless: process.env.HEADLESS || 'true'
-      }
+        headless: process.env.HEADLESS || 'true',
+      },
     },
     parallel: 1,
-    publishQuiet: true
-  }
+    publishQuiet: true,
+  },
+};
+
+// Validate steps without overwriting reports from the latest actual execution.
+module.exports.dryRun = {
+  ...module.exports.default,
+  dryRun: true,
+  format: ['summary'],
 };

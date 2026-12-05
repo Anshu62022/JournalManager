@@ -22,13 +22,13 @@ reporter.generate({
   metadata: {
     browser: {
       name: process.env.BROWSER || 'chromium',
-      version: 'Playwright managed'
+      version: 'Playwright managed',
     },
     device: os.hostname(),
     platform: {
       name: os.platform(),
-      version: os.release()
-    }
+      version: os.release(),
+    },
   },
   customData: {
     title: 'Execution information',
@@ -36,9 +36,9 @@ reporter.generate({
       { label: 'Project', value: 'Journal Manager' },
       { label: 'Environment', value: 'Pre-production' },
       { label: 'Framework', value: 'Playwright + Cucumber' },
-      { label: 'Execution', value: process.env.BUILD_BUILDNUMBER || 'Local' }
-    ]
-  }
+      { label: 'Execution', value: process.env.BUILD_BUILDNUMBER || 'Local' },
+    ],
+  },
 });
 
 console.log(`Dashboard report created: ${path.join(reportPath, 'index.html')}`);

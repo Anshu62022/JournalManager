@@ -1,129 +1,129 @@
 {
-    "invalidUsers": [
-        {
-            "email": "invalid@example.com",
-            "password": "wrongpassword"
-        },
-        {
-            "email": "test@example.com",
-            "password": "wrongpassword"
-        }
-    ],
-    "expectedMessages": {
-        "loginError": "Invalid credentials provided."
+  "invalidUsers": [
+    {
+      "email": "invalid@example.com",
+      "password": "wrongpassword"
     },
-    "abstract": {
-        "extracted": "Den snabba utvecklingen av moderna mjukvarusystem har ökat behovet av effektiv och tillförlitlig kvalitetssäkring. Denna sammanfattning fokuserar på vikten av strukturerade teststrategier för att säkerställa funktionalitet, prestanda och användarupplevelse i komplexa applikationer. Studien belyser centrala områden såsom manuell testning, automatiserad testning, beteendedriven utveckling (BDD) och samarbete mellan tvärfunktionella team. Genom att tillämpa bästa praxis inom kvalitetssäkring kan organisationer minska risker, förbättra produktstabilitet och leverera högkvalitativa lösningar som uppfyller användarnas och verksamhetens krav.",
-        "shortValid": "The rapid evolution of digital technologies has significantly transformed the landscape of scientific publishing, enabling faster dissemination of knowledge, improved collaboration among researchers, and enhanced accessibility to scholarly content.",
-        "boundarySource": "The rapid evolution of digital technologies has significantly transformed the landscape of scientific publishing, enabling faster dissemination of knowledge, improved collaboration among researchers, and enhanced accessibility to scholarly content across global audiences. Modern manuscript submission systems provide structured workflows for authors, reviewers, and editorial teams while supporting validation, automation, integrations, scalability, security, and reliable publication processes. ",
-        "maximumLength": 10000,
-        "lengthError": "Abstract must NOT have more than 10000 characters",
-        "requiredError": "Abstract is required"
-    },
-    "keywords": {
-        "extracted": [
-            "Kvalitetssäkring",
-            "Mjukvarutestning",
-            "Automatiserad testning",
-            "Manuell testning",
-            "Beteendedriven utveckling (BDD)",
-            "Programvarukvalitet"
-        ],
-        "minimumValid": ["AI", "Machine Learning", "Automation", "Testing"],
-        "minimumRequired": 4,
-        "blankInput": " ",
-        "minimumError": "A minimum of 4 keywords is required.",
-        "blankKeywordError": "must NOT have fewer than 1 characters"
-    },
-    "reportingGuidelines": {
-        "yesLabel": "Yes, I confirm I have used the correct guidelines for my study.",
-        "noLabel": "No, the guidelines are not applicable to my study.",
-        "uploadHeading": "Upload Checklist",
-        "uploadAndRemove": [
-            "5fae69e9-43ba-488a-9470-d1ab94cdcc20.docx",
-            "06b0212c-a3e2-4e4a-9ea1-aa1e8126ce14.pdf",
-            "7cf7ed0b-408b-4c95-b37e-dd395f205039.doc",
-            "data_@#2024!.xlsx.xlsx",
-            "debug.log",
-            "XLS.xls"
-        ],
-        "oversizedFile": "50MB-TESTFILE.ORG.pdf",
-        "oversizedError": "50MB-TESTFILE.ORG.pdf: File is larger than 50MB",
-        "unsupportedFile": "Unsupoorted file format.png",
-        "unsupportedError": "Unsupoorted file format.png: Unsupported file type",
-        "finalUploads": [
-            "final-checklist.docx",
-            "final-checklist.pdf",
-            "final-checklist.doc",
-            "final-checklist.xlsx",
-            "final-checklist.log",
-            "final-checklist.xls"
-        ],
-        "expectedFinalFiles": [
-            "final-checklist.docx",
-            "final-checklist.pdf",
-            "final-checklist.doc",
-            "final-checklist.xlsx",
-            "final-checklist.log",
-            "final-checklist.xls"
-        ]
-    },
-    "supplementaryFiles": {
-        "heading": "Supplementary File(s) (for review)",
-        "uploadAndRemove": [
-            "987bac46-c2d5-4551-bbad-903a776c00c1 (1).tex",
-            "b373b78b-87b7-45e0-89e1-572afe0a943a.pdf",
-            "b2298c15-79b5-4c97-8e36-5e78cf97f27e (1).doc",
-            "bc3b1452-64a6-4be4-87ca-3cc12c99c8f6.docx",
-            "XLS (1).xls"
-        ],
-        "oversizedFile": "100MB-TESTFILE.ORG.pdf",
-        "oversizedError": "100MB-TESTFILE.ORG.pdf: File is larger than 25MB",
-        "finalUploads": [
-            "final-review-supplement.tex",
-            "final-review-supplement.pdf",
-            "final-review-supplement.doc",
-            "final-review-supplement.docx",
-            "final-review-supplement.xls"
-        ]
-    },
-    "supplementaryFilesNotForReview": {
-        "heading": "Supplementary File(s) (NOT for review)",
-        "uploadAndRemove": [
-            "TFB-2026-0238_manuscript.pdf",
-            "Source file 1234.doc",
-            "Valid Manuscript with Title, Abstract, Keywords 8 (1).docx",
-            "XLS (2) (1) (1) (2).xls"
-        ],
-        "oversizedFile": "document (3).pdf",
-        "oversizedError": "document (3).pdf: File is larger than 25MB",
-        "finalUploads": [
-            "final-nonreview-supplement.doc",
-            "final-nonreview-supplement.pdf",
-            "final-nonreview-supplement.docx",
-            "final-nonreview-supplement.xls"
-        ]
-    },
-    "coverLetter": {
-        "heading": "Cover Letter",
-        "uploadAndRemove": [
-            "5afa159b-4d79-4162-a349-2934f4b09329.docx",
-            "0918a292-1614-40cb-8472-c2e72b9e3bd3.doc",
-            "BJMH-2026-0039_manuscript.pdf"
-        ],
-        "oversizedFile": "60mb.pdf",
-        "oversizedError": "File is larger than 50 MB",
-        "finalUpload": "final-cover-letter.docx"
-    },
-    "figures": {
-        "invalidCaptionError": "Captions cannot start with “Figure” followed by a numeric identifier",
-        "figure1Caption": "Comparative visualization of manuscript processing stages and editorial evaluation outcomes across multiple review cycles. The figure presents a structured representation of the progression of submitted manuscripts through various phases of the editorial workflow.",
-        "figure1AltText": "A process-oriented diagram displaying manuscript movement through editorial workflow stages such as submission screening, peer review assignment, reviewer feedback collection, revision submission, editorial evaluation, recommendation handling, and final publication or rejection outcomes. The diagram contains connected workflow blocks, directional arrows, and categorized review stages representing the complete manuscript evaluation lifecycle.",
-        "figure1File": "Figures.png",
-        "figure2Caption": "Graphical representation of reviewer participation trends and editorial decision distribution observed during the peer-review process. The figure demonstrates the relationship between reviewer recommendations, revision cycles, response timelines, and final editorial outcomes across submitted manuscripts.",
-        "figure2AltText": "A structured analytical chart displaying reviewer activity, recommendation categories, revision rounds, and editorial decisions connected through timelines and process indicators representing peer-review workflow analysis.",
-        "figure2aCaption": "System architecture and data flow model illustrating the interaction between manuscript submission components, editorial modules, reviewer assignments, author revisions, and analytics generation processes.",
-        "figure2aAltText": "A technical workflow diagram showing interconnected modules for manuscript submission, reviewer management, editorial processing, revision handling, analytics calculation, and publication tracking with directional data flow indicators.",
-        "figure2aFile": "photorealistic-view-tree-nature-with-branches-trunk.jpg"
+    {
+      "email": "test@example.com",
+      "password": "wrongpassword"
     }
+  ],
+  "expectedMessages": {
+    "loginError": "Invalid credentials provided."
+  },
+  "abstract": {
+    "extracted": "Den snabba utvecklingen av moderna mjukvarusystem har ökat behovet av effektiv och tillförlitlig kvalitetssäkring. Denna sammanfattning fokuserar på vikten av strukturerade teststrategier för att säkerställa funktionalitet, prestanda och användarupplevelse i komplexa applikationer. Studien belyser centrala områden såsom manuell testning, automatiserad testning, beteendedriven utveckling (BDD) och samarbete mellan tvärfunktionella team. Genom att tillämpa bästa praxis inom kvalitetssäkring kan organisationer minska risker, förbättra produktstabilitet och leverera högkvalitativa lösningar som uppfyller användarnas och verksamhetens krav.",
+    "shortValid": "The rapid evolution of digital technologies has significantly transformed the landscape of scientific publishing, enabling faster dissemination of knowledge, improved collaboration among researchers, and enhanced accessibility to scholarly content.",
+    "boundarySource": "The rapid evolution of digital technologies has significantly transformed the landscape of scientific publishing, enabling faster dissemination of knowledge, improved collaboration among researchers, and enhanced accessibility to scholarly content across global audiences. Modern manuscript submission systems provide structured workflows for authors, reviewers, and editorial teams while supporting validation, automation, integrations, scalability, security, and reliable publication processes. ",
+    "maximumLength": 10000,
+    "lengthError": "Abstract must NOT have more than 10000 characters",
+    "requiredError": "Abstract is required"
+  },
+  "keywords": {
+    "extracted": [
+      "Kvalitetssäkring",
+      "Mjukvarutestning",
+      "Automatiserad testning",
+      "Manuell testning",
+      "Beteendedriven utveckling (BDD)",
+      "Programvarukvalitet"
+    ],
+    "minimumValid": ["AI", "Machine Learning", "Automation", "Testing"],
+    "minimumRequired": 4,
+    "blankInput": " ",
+    "minimumError": "A minimum of 4 keywords is required.",
+    "blankKeywordError": "must NOT have fewer than 1 characters"
+  },
+  "reportingGuidelines": {
+    "yesLabel": "Yes, I confirm I have used the correct guidelines for my study.",
+    "noLabel": "No, the guidelines are not applicable to my study.",
+    "uploadHeading": "Upload Checklist",
+    "uploadAndRemove": [
+      "5fae69e9-43ba-488a-9470-d1ab94cdcc20.docx",
+      "06b0212c-a3e2-4e4a-9ea1-aa1e8126ce14.pdf",
+      "7cf7ed0b-408b-4c95-b37e-dd395f205039.doc",
+      "data_@#2024!.xlsx.xlsx",
+      "debug.log",
+      "XLS.xls"
+    ],
+    "oversizedFile": "50MB-TESTFILE.ORG.pdf",
+    "oversizedError": "50MB-TESTFILE.ORG.pdf: File is larger than 50MB",
+    "unsupportedFile": "Unsupoorted file format.png",
+    "unsupportedError": "Unsupoorted file format.png: Unsupported file type",
+    "finalUploads": [
+      "final-checklist.docx",
+      "final-checklist.pdf",
+      "final-checklist.doc",
+      "final-checklist.xlsx",
+      "final-checklist.log",
+      "final-checklist.xls"
+    ],
+    "expectedFinalFiles": [
+      "final-checklist.docx",
+      "final-checklist.pdf",
+      "final-checklist.doc",
+      "final-checklist.xlsx",
+      "final-checklist.log",
+      "final-checklist.xls"
+    ]
+  },
+  "supplementaryFiles": {
+    "heading": "Supplementary File(s) (for review)",
+    "uploadAndRemove": [
+      "987bac46-c2d5-4551-bbad-903a776c00c1 (1).tex",
+      "b373b78b-87b7-45e0-89e1-572afe0a943a.pdf",
+      "b2298c15-79b5-4c97-8e36-5e78cf97f27e (1).doc",
+      "bc3b1452-64a6-4be4-87ca-3cc12c99c8f6.docx",
+      "XLS (1).xls"
+    ],
+    "oversizedFile": "100MB-TESTFILE.ORG.pdf",
+    "oversizedError": "100MB-TESTFILE.ORG.pdf: File is larger than 25MB",
+    "finalUploads": [
+      "final-review-supplement.tex",
+      "final-review-supplement.pdf",
+      "final-review-supplement.doc",
+      "final-review-supplement.docx",
+      "final-review-supplement.xls"
+    ]
+  },
+  "supplementaryFilesNotForReview": {
+    "heading": "Supplementary File(s) (NOT for review)",
+    "uploadAndRemove": [
+      "TFB-2026-0238_manuscript.pdf",
+      "Source file 1234.doc",
+      "Valid Manuscript with Title, Abstract, Keywords 8 (1).docx",
+      "XLS (2) (1) (1) (2).xls"
+    ],
+    "oversizedFile": "document (3).pdf",
+    "oversizedError": "document (3).pdf: File is larger than 25MB",
+    "finalUploads": [
+      "final-nonreview-supplement.doc",
+      "final-nonreview-supplement.pdf",
+      "final-nonreview-supplement.docx",
+      "final-nonreview-supplement.xls"
+    ]
+  },
+  "coverLetter": {
+    "heading": "Cover Letter",
+    "uploadAndRemove": [
+      "5afa159b-4d79-4162-a349-2934f4b09329.docx",
+      "0918a292-1614-40cb-8472-c2e72b9e3bd3.doc",
+      "BJMH-2026-0039_manuscript.pdf"
+    ],
+    "oversizedFile": "60mb.pdf",
+    "oversizedError": "File is larger than 50 MB",
+    "finalUpload": "final-cover-letter.docx"
+  },
+  "figures": {
+    "invalidCaptionError": "Captions cannot start with “Figure” followed by a numeric identifier",
+    "figure1Caption": "Comparative visualization of manuscript processing stages and editorial evaluation outcomes across multiple review cycles. The figure presents a structured representation of the progression of submitted manuscripts through various phases of the editorial workflow.",
+    "figure1AltText": "A process-oriented diagram displaying manuscript movement through editorial workflow stages such as submission screening, peer review assignment, reviewer feedback collection, revision submission, editorial evaluation, recommendation handling, and final publication or rejection outcomes. The diagram contains connected workflow blocks, directional arrows, and categorized review stages representing the complete manuscript evaluation lifecycle.",
+    "figure1File": "Figures.png",
+    "figure2Caption": "Graphical representation of reviewer participation trends and editorial decision distribution observed during the peer-review process. The figure demonstrates the relationship between reviewer recommendations, revision cycles, response timelines, and final editorial outcomes across submitted manuscripts.",
+    "figure2AltText": "A structured analytical chart displaying reviewer activity, recommendation categories, revision rounds, and editorial decisions connected through timelines and process indicators representing peer-review workflow analysis.",
+    "figure2aCaption": "System architecture and data flow model illustrating the interaction between manuscript submission components, editorial modules, reviewer assignments, author revisions, and analytics generation processes.",
+    "figure2aAltText": "A technical workflow diagram showing interconnected modules for manuscript submission, reviewer management, editorial processing, revision handling, analytics calculation, and publication tracking with directional data flow indicators.",
+    "figure2aFile": "photorealistic-view-tree-nature-with-branches-trunk.jpg"
+  }
 }

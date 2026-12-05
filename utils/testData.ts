@@ -10,6 +10,6 @@ export const testData = {
   abstract: {
     ...abstract,
     validBoundary: repeatToLength(abstract.boundarySource, abstract.maximumLength),
-    invalidBoundary: repeatToLength(abstract.boundarySource, abstract.maximumLength + 1)
-  }
+    invalidBoundary: repeatToLength(abstract.boundarySource, abstract.maximumLength + 1),
+  },
 } as const;

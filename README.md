@@ -26,6 +26,8 @@ Never commit `config/.env`; it is ignored because it contains environment creden
 
 Cucumber HTML and JUnit reports are written to `reports/`, with dashboard-source JSON under `reports/json/`. Failed scenarios attach a full-page screenshot, and scenario videos are saved under `reports/videos/`.
 
+All npm test commands automatically rebuild the PDF, dashboard, and Allure reports after execution, including failed runs. Open `reports/cucumber-report.pdf`, `reports/cucumber-report.html`, or `reports/dashboard/index.html` for the latest completed run. Reopen or refresh an already-open viewer if it caches the file. Dry runs preserve existing execution reports. Direct `cucumber-js` invocations bypass the report runner; use the npm commands for automatic updates.
+
 ## Azure DevOps reporting
 
 The included `azure-pipelines.yml` publishes:

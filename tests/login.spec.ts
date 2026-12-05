@@ -4,69 +4,30 @@ import { LoginPage } from '../pages/loginPage';
 
 import { envConfig } from '../config/envConfig';
 
+test.describe('Journal Manager Login Tests', () => {
+  let loginPage: LoginPage;
 
-test.describe(
-    'Journal Manager Login Tests',
-    () => {
+  test.beforeEach(async ({ page }) => {
+    loginPage = new LoginPage(page);
 
-        let loginPage: LoginPage;
+    await loginPage.openLoginPage();
+  });
 
+  test('Successful login using environment variables', async ({ page }) => {
+    // Login
+    await loginPage.login(envConfig.userEmail, envConfig.userPassword);
 
-        test.beforeEach(
-            async ({ page }) => {
+    // Print current URL
+    console.log('URL after login:', page.url());
 
-                loginPage =
-                    new LoginPage(page);
+    // Verify Home button is visible
+    await expect(loginPage.homeButton).toBeVisible({
+      timeout: 20000,
+    });
 
-                await loginPage.openLoginPage();
+    // Verify Home is the active page
+    await expect(page.locator('a[href="/app/home"]')).toHaveAttribute('aria-current', 'page');
 
-            }
-        );
-
-
-        test(
-            'Successful login using environment variables',
-            async ({ page }) => {
-
-                // Login
-                await loginPage.login(
-                    envConfig.userEmail,
-                    envConfig.userPassword
-                );
-
-
-                // Print current URL
-                console.log(
-                    'URL after login:',
-                    page.url()
-                );
-
-
-                // Verify Home button is visible
-                await expect(
-                    loginPage.homeButton
-                ).toBeVisible({
-                    timeout: 20000
-                });
-
-
-                // Verify Home is the active page
-                await expect(
-                    page.locator(
-                        'a[href="/app/home"]'
-                    )
-                ).toHaveAttribute(
-                    'aria-current',
-                    'page'
-                );
-
-
-                console.log(
-                    'Login successful'
-                );
-
-            }
-        );
-
-    }
-);
+    console.log('Login successful');
+  });
+});

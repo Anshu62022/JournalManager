@@ -1,5 +1,5 @@
-import { Page, Locator, expect } from "@playwright/test";
-import { BasePage } from "./basePage";
+import { Page, Locator, expect } from '@playwright/test';
+import { BasePage } from './basePage';
 
 export class LoginPage extends BasePage {
   readonly signInButton: Locator;
@@ -13,39 +13,31 @@ export class LoginPage extends BasePage {
     super(page);
 
     // Sign In button on landing page
-    this.signInButton = page
-      .locator('button:has-text("Sign In"), a:has-text("Sign In")')
-      .first();
+    this.signInButton = page.locator('button:has-text("Sign In"), a:has-text("Sign In")').first();
 
     // Email field
     this.emailInput = page
-      .locator(
-        'input[name="email"], input[type="email"], input[name="username"]',
-      )
+      .locator('input[name="email"], input[type="email"], input[name="username"]')
       .first();
 
     // Password field
-    this.passwordInput = page
-      .locator('input[type="password"], input[name="password"]')
-      .first();
+    this.passwordInput = page.locator('input[type="password"], input[name="password"]').first();
 
     // Sign In button inside login form
     this.loginButton = page
       .locator('form button[type="submit"], button:has-text("Sign In")')
       .last();
 
-    // Home button after successful login
-    this.homeButton = page.locator(
-      'a[href="/app/home"][aria-current="page"] button',
-    );
+    // Home tab after successful login
+    this.homeButton = page.locator('a[href="/app/home"]').first();
 
     // Error message
-    this.errorMessage = page.locator(".error-message").first();
+    this.errorMessage = page.locator('.error-message').first();
   }
 
   async openLoginPage() {
     // Open application
-    await this.navigateTo("/");
+    await this.navigateTo('/');
 
     // Handle cookie popup
     await this.handleCookiePopup();
@@ -55,56 +47,44 @@ export class LoginPage extends BasePage {
   }
 
   async openApplication() {
-    await this.navigateTo("/");
+    await this.navigateTo('/');
     await this.handleCookiePopup();
   }
 
   async verifyHeaderLogo() {
-    await this.verifyElementVisible(
-      this.page.locator('img[aria-label="SCUP logo"]').first(),
-    );
+    await this.verifyElementVisible(this.page.locator('img[aria-label="SCUP logo"]').first());
   }
 
   async verifyTitleAndTagline() {
     await this.verifyElementVisible(
-      this.page.getByText("Journal Manager", { exact: true }).first(),
+      this.page.getByText('Journal Manager', { exact: true }).first(),
     );
     await this.verifyElementVisible(
-      this.page
-        .getByText("Submit, track and manage your papers.", { exact: true })
-        .first(),
+      this.page.getByText('Submit, track and manage your papers.', { exact: true }).first(),
     );
   }
 
   async verifyAuthenticationControls() {
     await this.verifyElementVisible(this.signInButton);
     await this.verifyElementVisible(
-      this.page
-        .locator('button:has-text("Sign Up"), a:has-text("Sign Up")')
-        .first(),
+      this.page.locator('button:has-text("Sign Up"), a:has-text("Sign Up")').first(),
     );
   }
 
   async verifyFooterLogo() {
     await this.verifyElementVisible(
-      this.page.locator("footer").locator('img[aria-label="Logo"]').first(),
+      this.page.locator('footer').locator('img[aria-label="Logo"]').first(),
     );
   }
 
   async verifyFooterLinks() {
-    const footer = this.page.locator("footer");
+    const footer = this.page.locator('footer');
     await this.verifyElementVisible(
-      footer.getByRole("link", { name: /Terms and Conditions/i }).first(),
+      footer.getByRole('link', { name: /Terms and Conditions/i }).first(),
     );
-    await this.verifyElementVisible(
-      footer.getByRole("link", { name: /Privacy Policy/i }).first(),
-    );
-    await this.verifyElementVisible(
-      footer.getByRole("link", { name: /Contact Support/i }).first(),
-    );
-    await this.verifyElementVisible(
-      footer.locator('a:has-text("Cookie Settings")').first(),
-    );
+    await this.verifyElementVisible(footer.getByRole('link', { name: /Privacy Policy/i }).first());
+    await this.verifyElementVisible(footer.getByRole('link', { name: /Contact Support/i }).first());
+    await this.verifyElementVisible(footer.locator('a:has-text("Cookie Settings")').first());
   }
 
   async login(email: string, password: string) {
@@ -128,14 +108,12 @@ export class LoginPage extends BasePage {
   }
 
   async verifyLoginSuccessful() {
-    await this.verifyElementVisible(this.homeButton);
+    await expect(this.page).toHaveURL(/\/app\/home/, { timeout: 30000 });
+    await expect(this.homeButton).toBeVisible({ timeout: 30000 });
   }
 
   async verifyHomeTabSelected() {
-    await this.verifyElementVisible(this.homeButton);
-    await expect(this.page.locator('a[href="/app/home"]')).toHaveAttribute(
-      "aria-current",
-      "page",
-    );
+    await this.verifyLoginSuccessful();
+    await expect(this.homeButton).toHaveAttribute('aria-current', 'page');
   }
 }
